@@ -27,7 +27,7 @@ end
 # Export the model to an SBML file
 path_sbml = "gene_expression.xml"
 path_sbml = joinpath(mktempdir(), "gene_expression.xml") # hide
-write_SBML(rn, path_sbml)
+write_SBML(path_sbml, rn)
 
 # Check that the exported model simulates as the Catalyst model
 using OrdinaryDiffEqDefault
@@ -69,10 +69,11 @@ nothing # hide
 The model is exported to a file with [`write_SBML`](@ref):
 
 ```julia
-write_SBML(rn, "gene_expression.xml")
+write_SBML("gene_expression.xml", rn)
 ```
 
-or, when no path is given, returned as a string:
+As in Julia's `write`, any `IO` stream can also be given instead of a file path. When no
+destination is given, the model is returned as a string:
 
 ```@example 1
 sbml = write_SBML(rn)

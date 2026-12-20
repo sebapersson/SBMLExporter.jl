@@ -217,13 +217,16 @@ end
     test_roundtrip(rn)
 end
 
-@testset "Write to file" begin
+@testset "Write to file and IO" begin
     rn = @reaction_network begin
         @species X(t) = 1.0
         @parameters k = 0.5
         k, X --> 0
     end
     path = joinpath(mktempdir(), "model.xml")
-    @test isnothing(write_SBML(rn, path))
+    @test isnothing(write_SBML(path, rn))
     @test read(path, String) == write_SBML(rn)
+    io = IOBuffer()
+    @test isnothing(write_SBML(io, rn))
+    @test String(take!(io)) == write_SBML(rn)
 end

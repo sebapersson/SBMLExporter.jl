@@ -1,9 +1,10 @@
 """
-    write_SBML(rn::ReactionSystem, path::AbstractString)::Nothing
+    write_SBML(path::AbstractString, rn::ReactionSystem)::Nothing
+    write_SBML(io::IO, rn::ReactionSystem)::Nothing
     write_SBML(rn::ReactionSystem)::String
 
 Export the Catalyst `ReactionSystem` `rn` as an SBML (Level 3 Version 2) model, either to
-the file `path`, or returned as a string.
+the file `path`, to the stream `io`, or returned as a string.
 
 Catalyst models have no compartments. Therefore, all species are placed in one compartment
 with volume one and are given in amounts. The kinetic law of each reaction is its Catalyst
@@ -32,15 +33,15 @@ rn = @reaction_network begin
     k2, Y --> 0
 end
 # Write to file
-write_SBML(rn, "model.xml")
+write_SBML("model.xml", rn)
 # Get as string
 sbml_str = write_SBML(rn)
 ```
 """
-function write_SBML(rn::ReactionSystem, path::AbstractString)::Nothing
+function write_SBML(path_or_io::Union{AbstractString, IO}, rn::ReactionSystem)::Nothing
     # Written by Julia, as libsbml writes CRLF line endings on Windows. This way, the file
     # has the same content on all platforms
-    write(path, write_SBML(rn))
+    write(path_or_io, write_SBML(rn))
     return nothing
 end
 write_SBML(rn::ReactionSystem)::String = _sbml_string(_reactionsystem_to_SBML(rn))

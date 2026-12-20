@@ -52,7 +52,7 @@ rn = @reaction_network begin
     k1, 2X --> Y
     k2, Y --> 0
 end
-write_SBML(rn, "model.xml")
+write_SBML("model.xml", rn)
 ```
 
 To check that the exported model simulates as the Catalyst model (here over the time span
