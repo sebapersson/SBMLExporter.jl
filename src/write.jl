@@ -38,10 +38,9 @@ sbml_str = write_SBML(rn)
 ```
 """
 function write_SBML(rn::ReactionSystem, path::AbstractString)::Nothing
-    _write_sbml(_reactionsystem_to_SBML(rn)) do doc
-        res = ccall(SBML.sbml(:writeSBML), Cint, (SBML.VPtr, Cstring), doc, path)
-        res == 1 || error("Writing the SBML file $(path) failed")
-    end
+    # Written by Julia, as libsbml writes CRLF line endings on Windows. This way, the file
+    # has the same content on all platforms
+    write(path, write_SBML(rn))
     return nothing
 end
 write_SBML(rn::ReactionSystem)::String = _sbml_string(_reactionsystem_to_SBML(rn))
