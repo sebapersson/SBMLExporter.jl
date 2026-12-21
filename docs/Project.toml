@@ -1,0 +1,14 @@
+[deps]
+Catalyst = "479239e8-5488-4da2-87a7-35f2df7eef83"
+Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
+DocumenterVitepress = "4710194d-e776-4893-9690-8d956a29c365"
+OrdinaryDiffEqDefault = "50262376-6c5a-4cf5-baba-aaf4f84d72d7"
+SBMLExporter = "4b12210a-b3cb-40c4-adad-f6a4c5fae07a"
+SBMLImporter = "210efffb-c3c8-456d-a807-6f55560b12fe"
+
+[compat]
+Catalyst = "17"
+Documenter = "1.17.0"
+DocumenterVitepress = "0.3.2"
+OrdinaryDiffEqDefault = "1, 2"
+SBMLImporter = "4.4.1"
