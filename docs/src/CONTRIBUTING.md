@@ -1,7 +1,7 @@
 # [Contributing to SBMLExporter.jl](@id contribute)
 
 First, thanks for taking the time to contribute to SBMLExporter.jl! Contributions of all
-kinds helps make the package better for everyone.
+kinds help make the package better for everyone.
 
 ## Ways to contribute
 

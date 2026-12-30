@@ -6,22 +6,12 @@
 Export the Catalyst `ReactionSystem` `rn` as an SBML (Level 3 Version 2) model, either to
 the file `path`, to the stream `io`, or returned as a string.
 
-Catalyst models have no compartments. Therefore, all species are placed in one compartment
-with volume one and are given in amounts. The kinetic law of each reaction is its Catalyst
-ODE rate law, so the SBML model simulates as the Catalyst model in deterministic (ODE)
-simulations. As SBMLImporter.jl recovers the Catalyst propensities of mass action
-reactions, the SBML model also simulates as the Catalyst model in stochastic (jump)
-simulations (reactions whose propensity would change on import give an error).
+An `SBMLSupport` error is thrown if `rn` contains a feature that cannot be represented in
+SBML, or that would simulate differently once the SBML model is imported. For how models are
+exported, and a full list of features that can and cannot be exported, see the
+[supported features](@ref support) page.
 
-The export supports reactions (including stoichiometries that depend on constant
-parameters), species and parameters with numeric or symbolic initial values, array
-variables, `@equations` on the form `D(x) ~ f` (rate rules) and `x ~ f` (assignment
-rules), observables, hierarchical models, and events. An `SBMLSupport` error is thrown if
-`rn` contains a feature that cannot be represented in SBML, or that would simulate
-differently once the SBML file is imported (e.g. with SBMLImporter.jl). The error message
-describes how the model can be rewritten. For a full list, see the supported features page
-in the documentation. To check that an export simulates as `rn` once imported, use
-[`validate_SBML`](@ref).
+To check that the exported model simulates as `rn`, use [`validate_SBML`](@ref).
 
 ## Example
 ```julia

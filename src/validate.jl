@@ -23,8 +23,8 @@ differs. As for `write_SBML`, an `SBMLSupport` error is thrown if `rn` cannot be
     loaded.
 
 A discrete event with the condition `t == c` only fires in a Catalyst simulation that
-stops at `t = c` (see `write_SBML`). Therefore, `c` is added to the `tstops` when
-simulating `rn`.
+stops at `t = c` (see the [supported features](@ref support) page). Therefore, `c` is added
+to the `tstops` when simulating `rn`.
 
 ## Keyword arguments
 - `abstol::Real = 1e-10`, `reltol::Real = 1e-10`: Absolute and relative tolerances of the

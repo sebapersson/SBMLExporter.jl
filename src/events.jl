@@ -243,7 +243,7 @@ function _get_discrete_event_times(conditions, t, model_unknowns::Set{Any}, labe
     throw(SBMLSupport("$(label) has the condition $(c). Catalyst checks discrete event \
         conditions after every solver step and fires the event each time it holds, \
         whereas SBML events fire once when the condition becomes true, so the simulations \
-        would differ. Only conditions on the form `t == c` and preset times \
+        would differ. Only conditions of the form `t == c` and preset times \
         (`[t1, t2] => ...`) are supported. For conditions on species, use a continuous \
         event (e.g. `[X ~ 2.0] => ...`)."))
 end
