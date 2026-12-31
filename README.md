@@ -1,6 +1,6 @@
 # SBMLExporter.jl
 
-_Julia Exporter of Catalyst.jl models to SBML_
+_Julia Exporter of Catalyst.jl ReactionSystem models to SBML_
 
 [![Stable](https://img.shields.io/badge/docs-stable-blue.svg)](https://sebapersson.github.io/SBMLExporter.jl/stable/)
 [![Dev](https://img.shields.io/badge/docs-dev-blue.svg)](https://sebapersson.github.io/SBMLExporter.jl/dev/)
@@ -12,21 +12,20 @@ _Julia Exporter of Catalyst.jl models to SBML_
 [Documentation](https://sebapersson.github.io/SBMLExporter.jl/stable/) |
 [Contributing](https://sebapersson.github.io/SBMLExporter.jl/stable/CONTRIBUTING)
 
-SBMLExporter is a Julia package for exporting [Catalyst.jl](https://github.com/SciML/Catalyst.jl)
-`ReactionSystem` models to the [Systems Biology Markup Language (SBML)](https://sbml.org/).
+SBMLExporter is a Julia package for exporting
+[Catalyst.jl](https://github.com/SciML/Catalyst.jl) `ReactionSystem` models to the
+[Systems Biology Markup Language (SBML)](https://sbml.org/).
 
 Major features are:
 
-- Exports a Catalyst `ReactionSystem` as an SBML Level 3 Version 2 model, which simulates
-  as the Catalyst model in both deterministic (ODE) and stochastic (jump) simulations.
-- Support for a wide range of Catalyst features, such as reactions with arbitrary rate
-  laws, equations, observables, hierarchical models, symbolic initial values, and events.
-- Throws an informative error for model features that cannot be represented in SBML, or
-  that would simulate differently once the SBML model is imported, explaining how the model
-  can be rewritten.
-- Validates exported models with `validate_SBML`, which imports the SBML model with
-  [SBMLImporter.jl](https://github.com/sebapersson/SBMLImporter.jl) and checks that it
-  simulates as the Catalyst model.
+- Exports a Catalyst `ReactionSystem` as an SBML Level 3 Version 2 model.
+- Support for a wide range of Catalyst features, such as reactions with arbitrary rate laws,
+  equations, observables, hierarchical models, symbolic initial values, and events.
+- Throws an informative error for model features that cannot be represented in SBML, or that
+  would simulate differently once the SBML model is imported.
+- Support for validating exported models with `validate_SBML`, which imports the SBML model
+  with [SBMLImporter.jl](https://github.com/sebapersson/SBMLImporter.jl) and checks that it
+  simulates as the original Catalyst model.
 - Thoroughly tested by roundtrips with SBMLImporter.jl against both the
   [SBML test suite](https://github.com/sbmlteam/sbml-test-suite) and a large collection of
   published models.
@@ -66,12 +65,11 @@ validate_SBML(rn, (0.0, 10.0))
 ## Other SBML related Julia packages
 
 1. [SBMLImporter.jl](https://github.com/sebapersson/SBMLImporter.jl) imports SBML models as
-   Catalyst `ReactionSystem` models, and is used to test SBMLExporter.
+   Catalyst `ReactionSystem` models, and is used by `validate_SBML` and to test
+   SBMLExporter.
 2. [SBML.jl](https://github.com/LCSB-BioCore/SBML.jl) wraps a subset of the
    [libSBML](https://sbml.org/software/libsbml/) functionality, and is used by SBMLExporter
    for writing SBML models.
-3. [SBMLToolkit.jl](https://github.com/SciML/SBMLToolkit.jl) imports SBML models as
-   `ReactionSystem` models.
 
 ## Citation
 

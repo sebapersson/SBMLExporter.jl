@@ -14,7 +14,7 @@ function _get_rules(rn::ReactionSystem, ctx::ExportContext)::Vector{SBML.Rule}
             push!(rules, SBML.AssignmentRule(ctx.ids[lhs], _to_math(rhs, ctx)))
         else
             throw(SBMLSupport("The equation $eq is algebraic, and algebraic equations \
-                (SBML algebraic rules) are not supported. Equations must be on the form \
+                (SBML algebraic rules) are not supported. Equations must be of the form \
                 `D(x) ~ f` (rate rule) or `x ~ f` where x is a non-species variable that \
                 does not appear in f (assignment rule)."))
         end
